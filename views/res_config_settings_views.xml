@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Settings Form -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.contact.sync</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="90"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Contact Sync" name="contact_sync" groups="base.group_system">
+                    <block title="Synchronization Settings" name="sync_settings">
+                        <setting id="contact_sync_enabled_setting" 
+                                 help="Enable automatic contact synchronization from another Odoo system">
+                            <field name="contact_sync_enabled"/>
+                            <div class="content-group" invisible="not contact_sync_enabled">
+                                <div class="row mt16">
+                                    <label for="contact_sync_interval" class="col-lg-3 o_light_label"/>
+                                    <field name="contact_sync_interval"/>
+                                </div>
+                            </div>
+                        </setting>
+                        
+                        <setting id="contact_sync_connection_setting" 
+                                 string="Source Odoo Connection"
+                                 help="Configure connection details for the source Odoo system">
+                            <div class="content-group" invisible="not contact_sync_enabled">
+                                <div class="row mt16">
+                                    <label for="contact_sync_url" string="Source URL" class="col-lg-3 o_light_label"/>
+                                    <field name="contact_sync_url" placeholder="https://source.odoo.com"/>
+                                </div>
+                                <div class="row">
+                                    <label for="contact_sync_db" string="Database" class="col-lg-3 o_light_label"/>
+                                    <field name="contact_sync_db" placeholder="database_name"/>
+                                </div>
+                                <div class="row">
+                                    <label for="contact_sync_username" string="Username" class="col-lg-3 o_light_label"/>
+                                    <field name="contact_sync_username" placeholder="admin"/>
+                                </div>
+                                <div class="row">
+                                    <label for="contact_sync_password" string="Password" class="col-lg-3 o_light_label"/>
+                                    <field name="contact_sync_password" password="True"/>
+                                </div>
+                                <div class="row mt16">
+                                    <button name="action_test_connection" 
+                                            string="Test Connection" 
+                                            type="object" 
+                                            class="btn-primary"
+                                            invisible="not contact_sync_url or not contact_sync_db"/>
+                                    <button name="action_sync_now" 
+                                            string="Sync Now" 
+                                            type="object" 
+                                            class="btn-secondary ms-2"
+                                            invisible="not contact_sync_url or not contact_sync_db"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Settings Action -->
+    <record id="action_contact_sync_settings" model="ir.actions.act_window">
+        <field name="name">Contact Sync Settings</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'contact_sync'}</field>
+    </record>
+</odoo>
